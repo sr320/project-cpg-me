@@ -290,3 +290,31 @@ housekeeping vs inducible test is repeated on the residuals.
 - Expression breadth is still not included.
 
 Outputs: `analysis/covariate_check.tsv`, `covariate_check_wgbs.tsv`, and the dashboard.
+
+### Orthology (2026-12-01)
+
+OrthoFinder 2.5.5 (DIAMOND, container on Raven) ran on the 106 proteomes, one protein per gene
+(the same set eggNOG-mapper used), with `scripts/orthofinder.sh`. It took about 3.5 days
+(2026-11-28 to 12-01): searches about 26 h, orthogroups at 28 h, and then one gene tree
+(OG0000000, 19,928 genes) took about two days in fastme on one core. Results are on Raven
+in `data/orthofinder/all/out/Results_all/` (55 GB).
+
+| | |
+|---|---|
+| Genes in orthogroups | 2,353,437 of 2,443,299 (96.3 %) |
+| Orthogroups | 76,983 (median size 5); 18,362 species-specific (3.5 % of genes) |
+| Hierarchical orthogroups (N0) | 89,237 |
+| Present in all 106 species | 710; none single-copy in all |
+| Present in all five focal groups | 5,775 |
+| Single-copy in ≥ 80 % of focal species | 2,961 (2,945 of them in all five groups) |
+| Single-copy in ≥ 90 % of focal species | 1,079 |
+
+- No orthogroup is single-copy in every species, so the conserved-class analysis (section 6,
+  item 4) will use near-single-copy orthogroups (for example ≥ 80 % of species) or the
+  pairwise orthologues, plus the BUSCO core set.
+- OrthoFinder's species tree is not usable. Its root separates Hemiptera from everything
+  else, putting *Apis* and *Drosophila* with the other groups. Rerooted on corals, every
+  group is monophyletic and the insects form one clade, but tunicates come out next to the
+  insects and sea stars outside both bivalves and tunicates, a long-branch artefact of
+  the fast-evolving tunicates. Phylogenetic tests keep using the Open Tree topology (as
+  `analysis/phylo_invasion.py` does).
